@@ -33,7 +33,7 @@
 <section id="demo"><div class="wrap">
   <h2>Try the demo</h2>
   <p class="sub">Pick a request to see what the gateway sends back. Recorded from a local run.</p>
-  <div class="tabs"><button type="button" data-case="api" aria-pressed="true">Call an API</button><button type="button" data-case="ai" aria-pressed="false">Ask a model</button><button type="button" data-case="mcp" aria-pressed="false">List MCP tools</button><button type="button" data-case="a2a" aria-pressed="false">Find an agent</button><button type="button" data-case="nokey" aria-pressed="false">No key</button></div>
+  <div class="tabs"><button type="button" data-case="api" aria-pressed="true">Call an API</button><button type="button" data-case="ai" aria-pressed="false">Ask a model</button><button type="button" data-case="mcp" aria-pressed="false">List MCP tools</button><button type="button" data-case="a2a" aria-pressed="false">Find an agent</button></div>
   <div class="case on" id="case-api"><p class="sub">The request is checked, counted against the caller’s limit and sent to the service.</p><div class="split top"><div><span class="tag">Request</span><pre><code>curl http://127.0.0.1:8000/orders/1001 \
   -H &#x27;Authorization: Bearer alice-demo-key-0001&#x27;</code></pre></div><div><span class="tag">Response 200</span><pre class="tall-code"><code>HTTP 200
 Ratelimit-Remaining: 998
@@ -168,13 +168,6 @@ Ratelimit-Remaining: 998
     }
   ],
   &quot;version&quot;: &quot;1.0.0&quot;
-}</code></pre></div></div></div><div class="case" id="case-nokey"><p class="sub">Without a key, nothing reaches your service.</p><div class="split top"><div><span class="tag">Request</span><pre><code>curl http://127.0.0.1:8000/orders/1001</code></pre></div><div><span class="tag">Response 401</span><pre class="tall-code"><code>HTTP 401
-
-{
-  &quot;error&quot;: {
-    &quot;code&quot;: &quot;unauthorized&quot;,
-    &quot;message&quot;: &quot;Missing or invalid API key.&quot;
-  }
 }</code></pre></div></div></div>
   </div></section>
 <script>
