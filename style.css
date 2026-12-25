@@ -131,3 +131,5 @@ a.card.link:hover { border-color: var(--accent); }
 #how h2, #how > .wrap > .sub { text-align: center; margin-left: auto; margin-right: auto; }
 #how > .wrap > .sub { margin-bottom: 16px; }
 #registries h2 { margin-bottom: 28px; }
+#flow .gname { font-weight: 800; font-size: 12px; letter-spacing: .08em; fill: var(--ink); }
+#flow .small[transform] { font-size: 12px; }
