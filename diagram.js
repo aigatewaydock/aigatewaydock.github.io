@@ -20,7 +20,25 @@
     { name: 'API call', lane: 0, steps: plain, to: 'api', y: 75, log: '200 orders',
       text: 'An ordinary API request goes to your service through the same checks.' }
   ];
-  var pan = $('pan'), follow = true, at = 0;
+  // The same picture twice: side by side, or stacked on a narrow screen. These are the ways a request takes.
+  var wide = {
+    id: '', box: '0 0 1290 740', step: function (i) { return 525 + i * 66; }, left: 480, right: 900,
+    sign: ['M115 320V104', 'M115 104V320'], go: 'M210 375H350', home: 'M270 375H210',
+    enter: function (s) { var y = s.lane ? 465 : 285, f = s.lane ? 400 : 350; return ['M430 ' + f + 'C460 ' + f + ' 450 ' + y + ' 480 ' + y, 'M480 ' + y + 'C450 ' + y + ' 460 ' + f + ' 430 ' + f]; },
+    y: function (s) { return s.lane ? 465 : 285; },
+    out: function (s, y) { return ['M900 ' + y + 'V375C950 375 945 ' + s.y + ' 1005 ' + s.y, 'M1005 ' + s.y + 'C945 ' + s.y + ' 950 375 900 375V' + y]; }
+  };
+  var rows = { api: 555, m1: 627, m2: 627, mcp: 699, a2a: 771 };
+  var tall = {
+    id: 't-', box: '0 0 330 929', step: function (i) { return 50 + i * 46; }, left: 17, right: 313,
+    sign: ['M140 32H190', 'M190 32H140'], go: 'M72 59V92', home: 'M72 92V59',
+    enter: function (s) { var y = tall.y(s); return ['M72 146V165H17V' + y, 'M17 ' + y + 'V165H72V146']; },
+    y: function (s) { return s.lane ? 350 : 252; },
+    out: function (s, y) { return ['M313 ' + y + 'V' + rows[s.to] + 'H296', 'M296 ' + rows[s.to] + 'H313V' + y]; }
+  };
+  var narrow = matchMedia('(max-width: 1000px)'), way = wide;
+  function part(id) { return $(way.id + id); }
+  function both(id, text) { $(id).textContent = $('t-' + id).textContent = text; }
   var dot = $('dot'), pick = $('pick'), caption = $('caption');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var current = 0, run = 0, used = 0, logs = [], auto = !still, visible = true;
@@ -40,23 +58,11 @@
         var p = probe.getPointAtLength(t * length);
         dot.setAttribute('cx', p.x);
         dot.setAttribute('cy', p.y);
-        keepInView(p.x);
         if (each) each(p);
         if (t < 1) requestAnimationFrame(frame); else done();
       });
     });
   }
-  // On a narrow screen, keeps the request in view until the reader slides the diagram.
-  function keepInView(x) {
-    var room = pan.scrollWidth - pan.clientWidth;
-    if (!follow || room <= 0) return;
-    var to = Math.max(0, Math.min(room, x / 1290 * svg.clientWidth - pan.clientWidth / 2));
-    at += (to - at) * 0.12;
-    pan.scrollLeft = at;
-  }
-  ['pointerdown', 'wheel', 'keydown'].forEach(function (e) {
-    pan.addEventListener(e, function () { follow = false; }, { passive: true });
-  });
   function wait(ms, mine) {
     return new Promise(function (done) { setTimeout(function () { if (mine === run) done(); }, ms); });
   }
@@ -67,9 +73,9 @@
   function record(story) {
     logs.unshift((story.lane ? 'region 2: ' : 'region 1: ') + story.log);
     logs = logs.slice(0, 4);
-    logs.forEach(function (line, i) { $('log' + i).textContent = line; });
+    logs.forEach(function (line, i) { both('log' + i, line); });
     used += story.tokens || 0;
-    $('tokens').textContent = used + ' tokens used';
+    both('tokens', used + ' tokens used');
   }
 
   async function play(n) {
@@ -81,37 +87,35 @@
     title.textContent = story.name + '. ';
     caption.replaceChildren(title, story.text);
 
-    var y = story.lane ? 465 : 285, from = story.lane ? 400 : 350;
+    var y = way.y(story), enter = way.enter(story);
     var last = story.stop === undefined ? story.steps[story.steps.length - 1] : story.stop;
     function light(x) {
       story.steps.forEach(function (i) {
-        if (i <= last && x >= 525 + i * 66 - 4) $('s' + story.lane + '-' + i).classList.add(i === story.stop ? 'stop' : 'on');
+        if (i <= last && x >= way.step(i) - 4) part('s' + story.lane + '-' + i).classList.add(i === story.stop ? 'stop' : 'on');
       });
     }
     dot.style.fill = '';
-    await travel('M115 320V104', 500, mine);
-    await travel('M115 104V320', 500, mine);
-    await travel('M210 375H350', 400, mine);
-    await travel('M430 ' + from + 'C460 ' + from + ' 450 ' + y + ' 480 ' + y, 350, mine);
-    var end = story.stop === undefined ? 900 : 525 + story.stop * 66;
-    await travel('M480 ' + y + 'H' + end, (end - 480) * 4, mine, function (p) { light(p.x); });
+    await travel(way.sign[0], 500, mine);
+    await travel(way.sign[1], 500, mine);
+    await travel(way.go, 400, mine);
+    await travel(enter[0], 350, mine);
+    var end = story.stop === undefined ? way.right : way.step(story.stop);
+    await travel('M' + way.left + ' ' + y + 'H' + end, (end - way.left) / (way.right - way.left) * 1680, mine, function (p) { light(p.x); });
     light(end);
-    $('n-redis').classList.add('hit');
+    part('n-redis').classList.add('hit');
     if (story.stop === undefined) {
-      var out = 'M900 ' + y + 'V375C950 375 945 ' + story.y + ' 1005 ' + story.y;
-      await travel(out, 700, mine);
-      $('n-' + story.to).classList.add('hit');
+      var out = way.out(story, y);
+      await travel(out[0], 700, mine);
+      part('n-' + story.to).classList.add('hit');
       await wait(700, mine);
-      dot.style.fill = '';
-      await travel('M1005 ' + story.y + 'C945 ' + story.y + ' 950 375 900 375V' + y, 700, mine);
-      await travel('M900 ' + y + 'H480', 700, mine);
+      await travel(out[1], 700, mine);
     } else {
       dot.style.fill = '#ef4444';
       await wait(900, mine);
-      await travel('M' + end + ' ' + y + 'H480', 600, mine);
     }
-    await travel('M480 ' + y + 'C450 ' + y + ' 460 ' + from + ' 430 ' + from, 300, mine);
-    await travel('M270 375H210', 300, mine);
+    await travel('M' + end + ' ' + y + 'H' + way.left, 600, mine);
+    await travel(enter[1], 300, mine);
+    await travel(way.home, 300, mine);
     record(story);
     if (still) return;
     await wait(1800, mine);
@@ -122,15 +126,25 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = s.name;
-    b.onclick = function () { auto = false; follow = true; at = pan.scrollLeft; play(i); };
+    b.onclick = function () { auto = false; play(i); };
     pick.appendChild(b);
   });
+  function arrange() {
+    way = narrow.matches ? tall : wide;
+    svg.setAttribute('viewBox', way.box);
+    svg.classList.toggle('stacked', way === tall);
+    run++;
+    clear();
+    if (visible && !still) play(current);
+  }
   // Play only while the diagram is on screen.
   visible = false;
+  arrange();
+  narrow.addEventListener('change', arrange);
   new IntersectionObserver(function (entries) {
     var now = entries[0].isIntersecting;
     if (now === visible) return;
     visible = now;
     if (now && auto) play(current); else if (!now) { run++; clear(); }
-  }, { threshold: 0.3 }).observe(pan);
+  }, { threshold: 0.3 }).observe(svg);
 })();

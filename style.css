@@ -182,10 +182,16 @@ section[id] { scroll-margin-top: 70px; }
 /* Reasons are text to read, not boxes to click. */
 .plain { gap: 36px 48px; }
 .plain .card { background: none; border: 0; border-radius: 0; padding: 0; }
-/* On a narrow screen the diagram keeps a readable size and slides sideways. */
-.swipe { display: none; }
+/* On a narrow screen the diagram is stacked from top to bottom; diagram.js switches. */
+#flow .tall, #flow.stacked .wide { display: none; }
+#flow.stacked .tall { display: inline; }
+#flow.stacked { max-width: 440px; margin: 0 auto; }
+#flow .tall .t, #flow .tall .gwt { font-size: 14px; }
+#flow .tall .wt, #flow .tall .wb { font-size: 12.5px; }
+#flow .tall .tight { font-size: 11px; }
+#flow .tall .small, #flow .tall .ws, #flow .tall .lt, #flow .tall .gname { font-size: 11px; }
 @media (max-width: 1000px) {
-  .pan { overflow-x: auto; margin: 0 -22px; padding: 0 22px; }
-  .pan svg { width: 1080px; }
-  .swipe { display: block; margin: 0 0 12px !important; font-size: 14px; }
+  .card.flow { display: flex; flex-direction: column; padding: 16px 10px; }
+  .story { order: -1; margin: 0 6px 12px; }
+  #caption { min-height: 4.8em; font-size: 15px; }
 }
