@@ -6,7 +6,7 @@
 <title>AI Gateway Dock: one gateway for APIs, AI models, MCP tools and agents</title>
 <meta name="description" content="A self-hosted gateway for APIs, LLMs, MCP tools and A2A agents, with one set of sign-in, limits and logs.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header><div class="wrap">
@@ -32,8 +32,8 @@
 </div></section>
 <section id="demo"><div class="wrap">
   <h2>Try the demo</h2>
-  <p class="sub">Pick a request. The responses were recorded from the gateway running with its demo backends.</p>
-  <div class="tabs"><button type="button" data-case="api" aria-pressed="true">Call an API</button><button type="button" data-case="ai" aria-pressed="false">Ask a model</button><button type="button" data-case="mcp" aria-pressed="false">List MCP tools</button><button type="button" data-case="a2a" aria-pressed="false">Find an agent</button><button type="button" data-case="nokey" aria-pressed="false">No key</button><button type="button" data-case="api-registry" aria-pressed="false">API Registry</button><button type="button" data-case="model-registry" aria-pressed="false">AI Model Registry</button><button type="button" data-case="mcp-registry" aria-pressed="false">MCP Registry</button><button type="button" data-case="a2a-registry" aria-pressed="false">A2A Registry</button></div>
+  <p class="sub">Pick a request to see what the gateway sends back. Recorded from a local run.</p>
+  <div class="tabs"><button type="button" data-case="api" aria-pressed="true">Call an API</button><button type="button" data-case="ai" aria-pressed="false">Ask a model</button><button type="button" data-case="mcp" aria-pressed="false">List MCP tools</button><button type="button" data-case="a2a" aria-pressed="false">Find an agent</button><button type="button" data-case="nokey" aria-pressed="false">No key</button></div>
   <div class="case on" id="case-api"><p class="sub">The request is checked, counted against the caller’s limit and sent to the service.</p><div class="split top"><div><span class="tag">Request</span><pre><code>curl http://127.0.0.1:8000/orders/1001 \
   -H &#x27;Authorization: Bearer alice-demo-key-0001&#x27;</code></pre></div><div><span class="tag">Response 200</span><pre class="tall-code"><code>HTTP 200
 Ratelimit-Remaining: 998
@@ -176,10 +176,6 @@ Ratelimit-Remaining: 998
     &quot;message&quot;: &quot;Missing or invalid API key.&quot;
   }
 }</code></pre></div></div></div>
-  <div class="case" id="case-api-registry"><p class="sub">API Registry is coming soon. It is not built yet.</p><a class="button" href="api-registry.html">About API Registry</a></div>
-  <div class="case" id="case-model-registry"><p class="sub">AI Model Registry is coming soon. It is not built yet.</p><a class="button" href="model-registry.html">About AI Model Registry</a></div>
-  <div class="case" id="case-mcp-registry"><p class="sub">MCP Registry is coming soon. It is not built yet.</p><a class="button" href="mcp-registry.html">About MCP Registry</a></div>
-  <div class="case" id="case-a2a-registry"><p class="sub">A2A Registry is coming soon. It is not built yet.</p><a class="button" href="a2a-registry.html">About A2A Registry</a></div>
   </div></section>
 <script>
 document.documentElement.classList.add('js');
