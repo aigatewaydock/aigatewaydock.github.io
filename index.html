@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Gateway Dock: one gateway for APIs, AI models, MCP tools and agents</title>
+<meta name="description" content="A self-hosted gateway for APIs, LLMs, MCP tools and A2A agents, with one set of sign-in, limits and logs.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="34" height="34">AI Gateway Dock</a>
+  <nav><a href="#traffic">Features</a><a href="#how">How it works</a><a href="#control">Security</a><a href="#deploy">Deploy</a><a class="button primary" href="mailto:contact@aigatewaydock.com?subject=Early%20access">Get early access</a></nav>
+</div></header>
+<main id="top">
+<div class="wrap hero">
+  <h1>One dock for all your<br><span>AI and API traffic</span></h1>
+  <p class="lead">A self-hosted gateway for APIs, AI models, MCP tools and agents. One program, one config file, and the same sign-in, limits and logs for everything.</p>
+  <div class="actions"><a class="button primary" href="mailto:contact@aigatewaydock.com?subject=Early%20access">Get early access</a><a class="button" href="#how">See how it works</a></div>
+  <p class="note">Version 0.1: a working core, not yet proven in production.</p>
+</div>
+<section id="traffic"><div class="wrap">
+  <h2>Four kinds of traffic, one gateway</h2>
+  <p class="sub">Stop running a different tool for each.</p>
+  <div class="grid"><article class="card kind" style="--c:var(--blue)"><h3>API gateway</h3><ul><li>Route by host, path, method and header</li><li>Load balancing and health checks</li><li>HTTP/2, WebSocket and gRPC</li></ul></article><article class="card kind" style="--c:var(--violet)"><h3>AI models</h3><ul><li>Fallback, weighted and latency-based routing</li><li>Limits by tokens and cost</li><li>PII and pattern guardrails</li></ul></article><article class="card kind" style="--c:var(--pink)"><h3>MCP tools</h3><ul><li>Tools from several servers in one list</li><li>Turn REST APIs into tools, from OpenAPI</li><li>Decide who may use each tool</li></ul></article><article class="card kind" style="--c:var(--orange)"><h3>A2A agents</h3><ul><li>JSON-RPC and REST</li><li>Agent cards point at the gateway</li><li>Same sign-in and limits as your APIs</li></ul></article></div>
+</div></section>
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Every request passes through the same pipeline before it reaches anything of yours.</p>
+  <div class="card flow"><svg viewBox="0 0 960 320" role="img" aria-label="Apps, assistants, agents and developers call AI Gateway Dock, which forwards to REST services, LLM providers, MCP servers and A2A agents"><path d="M200 47C300 47 300 160 390 160" fill="none" stroke="#3b82f6" stroke-width="3"/><path d="M570 160C660 160 660 47 760 47" fill="none" stroke="#3b82f6" stroke-width="3"/><rect class="box" x="20" y="24" width="180" height="46" rx="10"/><text x="110.0" y="53" text-anchor="middle">Apps</text><rect class="box" x="760" y="24" width="180" height="46" rx="10"/><text x="850.0" y="53" text-anchor="middle">REST services</text><path d="M200 123C300 123 300 160 390 160" fill="none" stroke="#8b5cf6" stroke-width="3"/><path d="M570 160C660 160 660 123 760 123" fill="none" stroke="#8b5cf6" stroke-width="3"/><rect class="box" x="20" y="100" width="180" height="46" rx="10"/><text x="110.0" y="129" text-anchor="middle">AI assistants</text><rect class="box" x="760" y="100" width="180" height="46" rx="10"/><text x="850.0" y="129" text-anchor="middle">LLM providers</text><path d="M200 199C300 199 300 160 390 160" fill="none" stroke="#ec4899" stroke-width="3"/><path d="M570 160C660 160 660 199 760 199" fill="none" stroke="#ec4899" stroke-width="3"/><rect class="box" x="20" y="176" width="180" height="46" rx="10"/><text x="110.0" y="205" text-anchor="middle">Agents</text><rect class="box" x="760" y="176" width="180" height="46" rx="10"/><text x="850.0" y="205" text-anchor="middle">MCP servers</text><path d="M200 275C300 275 300 160 390 160" fill="none" stroke="#f9702a" stroke-width="3"/><path d="M570 160C660 160 660 275 760 275" fill="none" stroke="#f9702a" stroke-width="3"/><rect class="box" x="20" y="252" width="180" height="46" rx="10"/><text x="110.0" y="281" text-anchor="middle">Developers</text><rect class="box" x="760" y="252" width="180" height="46" rx="10"/><text x="850.0" y="281" text-anchor="middle">A2A agents</text><rect x="390" y="92" width="180" height="136" rx="18" class="box"/><image href="logo.svg" x="452" y="108" width="56" height="56"/><text x="480" y="192" text-anchor="middle">AI Gateway Dock</text><text x="480" y="214" text-anchor="middle" style="font-weight:400;font-size:12px">auth · limits · logs</text></svg></div>
+</div></section>
+<section><div class="wrap split">
+  <div><h2>Configured in one file</h2><p class="sub">Readable JSON with comments. A change is checked in full before it is used, and a mistake changes nothing. A dashboard shows traffic, health, tokens and cost.</p></div>
+  <pre><code>{
+  "consumers": [
+    { "name": "alice", "keys": ["${ALICE_KEY}"] }
+  ],
+  "plugins": [
+    { "name": "key_auth" },
+    { "name": "rate_limit",
+      "config": { "limit": 100, "window": "1m" } }
+  ],
+  "upstreams": [
+    { "name": "shop",
+      "targets": [{ "url": "http://shop:9001" }] }
+  ],
+  "routes": [
+    { "name": "orders", "paths": ["/orders"],
+      "http": { "upstream": "shop" } }
+  ]
+}</code></pre>
+</div></section>
+<section id="control"><div class="wrap">
+  <h2>Control who does what</h2>
+  <p class="sub">Protect models and tools the way you protect APIs.</p>
+  <div class="grid">
+    <article class="card"><h3>Sign-in</h3><p>API keys, basic and JWT for callers. Google sign-in for the dashboard.</p></article>
+    <article class="card"><h3>Limits</h3><p>Requests per consumer, tokens and cost per model, and a limit on failed logins.</p></article>
+    <article class="card"><h3>Keys stay put</h3><p>Client credentials are never forwarded to model providers or MCP servers.</p></article>
+    <article class="card"><h3>Visibility</h3><p>Prometheus metrics and structured JSON access logs.</p></article>
+  </div>
+</div></section>
+<section id="deploy"><div class="wrap">
+  <h2>Runs in your cloud</h2>
+  <p class="sub">Your traffic and keys stay in your own account.</p>
+  <div class="grid">
+    <article class="card"><span class="tag">Early</span><h3>Azure</h3><p>Terraform, Helm and a pipeline with an approval step, onto Kubernetes. Tried in a test environment.</p></article>
+    <article class="card"><span class="tag">Planned</span><h3>AWS</h3><p>Not built yet.</p></article>
+    <article class="card"><span class="tag">Planned</span><h3>Google Cloud</h3><p>Not built yet.</p></article>
+    <article class="card"><span class="tag">Available</span><h3>One binary</h3><p>Written in Go, with no third-party Go libraries. Runs where Go programs run.</p></article>
+  </div>
+</div></section>
+<section class="cta"><div class="wrap">
+  <h2>Want to try it?</h2>
+  <p class="sub" style="margin-inline:auto">Tell us what you want to put behind it.</p>
+  <a class="button primary" href="mailto:contact@aigatewaydock.com?subject=Early%20access">Get early access</a>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 AI Gateway Dock</span><span><a href="mailto:contact@aigatewaydock.com">contact@aigatewaydock.com</a></span></div></footer>
+</body>
+</html>

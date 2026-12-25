@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI Gateway Dock">
+  <!-- Four kinds of traffic (API, AI, A2A, MCP, clockwise) meet at one gate. The gaps form the crossing.
+       The colours are those of the dashboard sections in style.css. Sized to stay sharp at 16 px. -->
+  <defs><path id="q" d="M28 4H17A13 13 0 0 0 4 17V28H17.540A15 15 0 0 1 28 17.540Z"/></defs>
+  <use href="#q" fill="#3b82f6"/>
+  <use href="#q" fill="#9b5cf6" transform="rotate(90 32 32)"/>
+  <use href="#q" fill="#ec4899" transform="rotate(180 32 32)"/>
+  <use href="#q" fill="#f9702a" transform="rotate(270 32 32)"/>
+  <circle cx="32" cy="32" r="8" fill="#6366f1"/>
+</svg>
