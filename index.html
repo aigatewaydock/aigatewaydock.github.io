@@ -6,7 +6,7 @@
 <title>AI Gateway Dock: one gateway for APIs, AI models, MCP tools and agents</title>
 <meta name="description" content="A self-hosted gateway for APIs, LLMs, MCP tools and A2A agents, with one set of sign-in, limits and logs.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <header><div class="wrap">
@@ -26,7 +26,7 @@
 <section id="traffic"><div class="wrap">
   <h2>Four kinds of traffic, one gateway</h2>
   <p class="sub">Stop running a different tool for each.</p>
-  <div class="grid"><article class="card kind" style="--c:var(--blue)"><h3>API gateway</h3><ul><li>Route by host, path, method and header</li><li>Load balancing and health checks</li><li>HTTP/2, WebSocket and gRPC</li></ul></article><article class="card kind" style="--c:var(--violet)"><h3>AI models</h3><ul><li>Fallback, weighted and latency-based routing</li><li>Limits by tokens and cost</li><li>PII and pattern guardrails</li></ul></article><article class="card kind" style="--c:var(--pink)"><h3>MCP tools</h3><ul><li>Tools from several servers in one list</li><li>Turn REST APIs into tools, from OpenAPI</li><li>Decide who may use each tool</li></ul></article><article class="card kind" style="--c:var(--orange)"><h3>A2A agents</h3><ul><li>JSON-RPC and REST</li><li>Agent cards point at the gateway</li><li>Same sign-in and limits as your APIs</li></ul></article></div>
+  <div class="grid"><article class="card kind" style="--c:var(--blue)"><h3>API gateway</h3><ul><li>Route by host, path, method and header</li><li>Load balancing and health checks</li><li>HTTP/2, WebSocket and gRPC</li></ul><span class="reg">API Registry</span></article><article class="card kind" style="--c:var(--violet)"><h3>AI models</h3><ul><li>Fallback, weighted and latency-based routing</li><li>Limits by tokens and cost</li><li>PII and pattern guardrails</li></ul><span class="reg">AI Model Registry</span></article><article class="card kind" style="--c:var(--pink)"><h3>MCP tools</h3><ul><li>Tools from several servers in one list</li><li>Turn REST APIs into tools, from OpenAPI</li><li>Decide who may use each tool</li></ul><span class="reg">MCP Registry</span></article><article class="card kind" style="--c:var(--orange)"><h3>A2A agents</h3><ul><li>JSON-RPC and REST</li><li>Agent cards point at the gateway</li><li>Same sign-in and limits as your APIs</li></ul><span class="reg">A2A Registry</span></article></div>
 </div></section>
 <section id="demo"><div class="wrap">
   <h2>Try the demo</h2>

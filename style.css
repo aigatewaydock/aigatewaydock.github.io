@@ -133,3 +133,7 @@ a.card.link:hover { border-color: var(--accent); }
 #registries h2 { margin-bottom: 28px; }
 #flow .gname { font-weight: 800; font-size: 12px; letter-spacing: .08em; fill: var(--ink); }
 #flow .small[transform] { font-size: 12px; }
+.card.kind { display: flex; flex-direction: column; }
+.card.kind ul { margin-bottom: 16px; }
+.reg { margin-top: auto; font-weight: 600; text-decoration: none; border-top: 1px solid var(--line); padding-top: 12px; }
+span.reg { color: var(--ink); }
