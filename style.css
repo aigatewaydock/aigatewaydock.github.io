@@ -182,16 +182,19 @@ section[id] { scroll-margin-top: 70px; }
 /* Reasons are text to read, not boxes to click. */
 .plain { gap: 36px 48px; }
 .plain .card { background: none; border: 0; border-radius: 0; padding: 0; }
-/* On a narrow screen the diagram is stacked from top to bottom; diagram.js switches. */
-#flow .tall, #flow.stacked .wide { display: none; }
-#flow.stacked .tall { display: inline; }
-#flow.stacked { max-width: 440px; margin: 0 auto; }
-#flow .tall .t, #flow .tall .gwt { font-size: 14px; }
-#flow .tall .wt, #flow .tall .wb { font-size: 12.5px; }
-#flow .tall .tight { font-size: 11px; }
-#flow .tall .small, #flow .tall .ws, #flow .tall .lt, #flow .tall .gname { font-size: 11px; }
+/* A narrow screen shows the same diagram, edge to edge, and can open it over the whole screen. */
+#enlarge, #shrink { display: none; font: 600 15px system-ui, sans-serif; cursor: pointer; }
 @media (max-width: 1000px) {
-  .card.flow { display: flex; flex-direction: column; padding: 16px 10px; }
-  .story { order: -1; margin: 0 6px 12px; }
-  #caption { min-height: 4.8em; font-size: 15px; }
+  .js-flow #enlarge { display: block; margin: 12px auto 18px; }
+}
+@media (max-width: 720px) {
+  .card.flow { margin: 0 -24px; padding: 12px 0 20px; border-left: 0; border-right: 0; border-radius: 0; }
+  .story { padding: 0 20px; }
+}
+.pan.big { position: fixed; inset: 0; z-index: 10; background: var(--bg); overflow: hidden; }
+.pan.big svg { position: absolute; left: 50%; top: 50%; width: min(100vw, 100vh * 1290 / 740); width: min(100vw, 100dvh * 1290 / 740); transform: translate(-50%, -50%); }
+@media (orientation: landscape) { .pan.big svg { left: calc(50% - 44px); width: min(100vw - 88px, 100vh * 1290 / 740); width: min(100vw - 88px, 100dvh * 1290 / 740); } }
+.pan.big #shrink { display: block; position: absolute; right: 12px; bottom: 12px; z-index: 1; }
+@media (orientation: portrait) {
+  .pan.big svg { top: calc(50% - 26px); width: min(100vh - 76px, 100vw * 1290 / 740); width: min(100dvh - 76px, 100vw * 1290 / 740); transform: translate(-50%, -50%) rotate(90deg); }
 }
