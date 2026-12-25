@@ -142,11 +142,8 @@ span.reg { color: var(--ink); }
 .grid.three { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 800px) { .grid.three { grid-template-columns: 1fr; } }
 section[id] { scroll-margin-top: 70px; }
-.signup { max-width: 520px; margin: 0 auto 18px; text-align: left; display: grid; gap: 14px; }
-.signup[hidden] { display: none; }
-.signup label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
-.signup input, .signup textarea { font: 400 16px system-ui, sans-serif; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical; }
-.signup button { cursor: pointer; font: 600 16px system-ui, sans-serif; justify-self: start; }
+.signup { display: block; width: 100%; max-width: 640px; height: 1250px; margin: 0 auto 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.prose { max-width: 720px; padding-top: 40px; padding-bottom: 56px; }
 .reg .tag { margin: 0 0 0 6px; }
 .menu { display: none; }
 @media (max-width: 720px) {
