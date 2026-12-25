@@ -121,3 +121,13 @@ a.card.link:hover { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .flow svg .wire { animation: none; } .flow svg.tall .stage { animation: none; } }
 #flow .wt, #flow .wb, #flow .gwt, #flow .lt { fill: var(--ink); } #flow .ws { fill: var(--muted); }
 #flow .ctl, #flow .rail, #flow .brace { stroke: var(--muted); } #flow .gw { stroke: var(--muted); } #flow circle[r="6"] { fill: var(--muted); }
+/* a short headline area, so the diagram is on the first screen */
+.hero { padding-top: 36px; padding-bottom: 8px; }
+.hero h1 { font-size: clamp(32px, 4.6vw, 50px); margin-bottom: 12px; }
+.hero h1 br { display: none; }
+.lead { font-size: 17px; max-width: 760px; margin-bottom: 18px; }
+.note { margin: 10px 0 0; }
+#how { padding-top: 24px; }
+#how h2, #how > .wrap > .sub { text-align: center; margin-left: auto; margin-right: auto; }
+#how > .wrap > .sub { margin-bottom: 16px; }
+#registries h2 { margin-bottom: 28px; }
