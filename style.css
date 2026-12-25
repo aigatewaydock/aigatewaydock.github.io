@@ -156,3 +156,8 @@ section[id] { scroll-margin-top: 70px; }
   .collapsible.open nav { display: flex; }
   .collapsible nav a.button { text-align: center; }
 }
+/* the name beside the logo */
+.brand span { font-family: "Avenir Next", "Montserrat", "Century Gothic", "Segoe UI", system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+.brand b { font-weight: 800; background: linear-gradient(100deg, var(--violet), var(--pink) 60%, var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand span { font-weight: 800; background: linear-gradient(100deg, var(--blue), var(--violet) 40%, var(--pink) 72%, var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: inherit; }
