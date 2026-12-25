@@ -59,3 +59,65 @@ pre.tall-code { max-height: 360px; overflow: auto; }
 a.card.link { color: inherit; text-decoration: none; display: block; }
 a.card.link:hover { border-color: var(--accent); }
 #demo pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#flow text { font-family: system-ui, sans-serif; }
+#flow .t { font-weight: 700; font-size: 16px; fill: var(--ink); }
+#flow .small { font-weight: 500; font-size: 13px; fill: var(--muted); }
+#flow .box { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+#flow .group { fill: none; stroke: var(--line); stroke-width: 1.5; }
+#flow .gw { fill: #161433; stroke: #8b5cf6; stroke-width: 2; }
+#flow .lane { fill: #24204d; }
+#flow .gwt { font-weight: 700; font-size: 17px; fill: #fff; }
+#flow .lt { font-weight: 700; font-size: 12px; fill: #fff; }
+#flow .ls, #flow .only { font-size: 12px; fill: #c4c1ee; }
+#flow .brace, #flow .rail, #flow .wire, #flow .ctl { fill: none; stroke-width: 2; }
+#flow .brace { stroke: #8a85c9; }
+#flow .rail { stroke: #6d66b8; }
+#flow .wire { stroke: #9aa0c3; }
+#flow .ctl { stroke: #3b82f6; stroke-dasharray: 5 6; animation: march 1.2s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -22; } }
+#flow .step circle { fill: #0d0b24; stroke: #6d66b8; stroke-width: 2; transition: fill .2s; }
+#flow .step path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#flow .step.on circle { fill: #6366f1; stroke: #fff; }
+#flow .step.stop circle { fill: #dc2626; stroke: #fff; }
+#flow .redis { fill: #b91c1c; }
+#flow .wt { font-weight: 700; font-size: 15px; fill: #fff; }
+#flow .wb { font-weight: 700; font-size: 17px; fill: #fff; }
+#flow .ws { font-size: 12px; fill: #ffffffd0; }
+#flow .log { font: 12px ui-monospace, Menlo, monospace; fill: var(--muted); }
+#flow .be, #flow .box { transition: stroke-width .2s; }
+#flow .hit { stroke: var(--ink); stroke-width: 4; }
+.story { margin-top: 8px; text-align: center; }
+.pick { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.pick button { font: 600 14px system-ui, sans-serif; padding: 7px 15px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.pick button[aria-pressed="true"] { color: #fff; border-color: transparent; background: var(--accent); }
+#caption { min-height: 3.2em; margin: 14px auto 0; max-width: 720px; color: var(--muted); }
+#caption strong { color: var(--ink); }
+@media (max-width: 720px) { .story { display: none; } }
+@media (prefers-reduced-motion: reduce) { #flow .ctl { animation: none; } #dot { display: none; } }
+.flow svg .group { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.flow svg .wt { font-weight: 700; font-size: 14px; fill: #fff; }
+.flow svg.tall .small { font-weight: 600; font-size: 13px; fill: var(--muted); }
+.flow svg a:hover rect, .flow svg a:focus-visible rect { stroke: var(--ink); stroke-width: 3; }
+/* The diagrams are outlines only: one accent for what moves, red for a refusal. */
+.flow { background: transparent; }
+.flow svg rect, .flow svg .gw, .flow svg .lane, .flow svg .redis, .flow svg .be, .flow svg .box, .flow svg .group { fill: transparent !important; }
+.flow svg .gw, .flow svg .lane, .flow svg .redis, .flow svg .be, .flow svg .box, .flow svg .group { stroke: var(--line); stroke-width: 1.5; }
+.flow svg .gw { stroke: var(--muted); }
+.flow svg text, .flow svg .wt, .flow svg .wb, .flow svg .gwt, #flow .lt { fill: var(--ink); }
+.flow svg .ws, .flow svg .small, #flow .ls, #flow .only { fill: var(--muted); }
+.flow svg path { stroke: var(--muted); }
+.flow svg .wire { stroke: var(--muted) !important; opacity: .55 !important; stroke-dasharray: 5 6; animation: march 1.2s linear infinite; }
+.flow svg .ctl, .flow svg .rail, .flow svg .brace { stroke: var(--muted); }
+#flow .step circle { fill: var(--card); stroke: var(--muted); }
+#flow .step path { stroke: var(--ink); }
+#flow .step.on circle { fill: var(--accent); stroke: var(--accent); }
+#flow .step.stop circle { fill: #dc2626; stroke: #dc2626; }
+#flow .step.on path, #flow .step.stop path { stroke: #fff; }
+#flow .hit, .flow svg a:hover rect, .flow svg a:focus-visible rect { stroke: var(--accent) !important; stroke-width: 3; }
+.flow svg.tall .dot, #flow #dot { fill: var(--accent); }
+.flow svg.tall rect[height="3"] { display: none; }
+.flow svg.tall .stage { fill: var(--accent) !important; fill-opacity: .04; }
+.flow svg.tall circle { fill: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .flow svg .wire { animation: none; } .flow svg.tall .stage { animation: none; } }
+#flow .wt, #flow .wb, #flow .gwt, #flow .lt { fill: var(--ink); } #flow .ws { fill: var(--muted); }
+#flow .ctl, #flow .rail, #flow .brace { stroke: var(--muted); } #flow .gw { stroke: var(--muted); } #flow circle[r="6"] { fill: var(--muted); }
