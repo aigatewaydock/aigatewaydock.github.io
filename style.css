@@ -148,3 +148,14 @@ section[id] { scroll-margin-top: 70px; }
 .signup input, .signup textarea { font: 400 16px system-ui, sans-serif; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical; }
 .signup button { cursor: pointer; font: 600 16px system-ui, sans-serif; justify-self: start; }
 .reg .tag { margin: 0 0 0 6px; }
+.menu { display: none; }
+@media (max-width: 720px) {
+  header { position: sticky; }
+  .collapsible .menu { display: grid; place-items: center; width: 44px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; }
+  .menu span, .menu span::before, .menu span::after { display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px; content: ""; }
+  .menu span::before { transform: translateY(-6px); }
+  .menu span::after { transform: translateY(4px); }
+  .collapsible nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 14px; padding: 8px 0 4px; }
+  .collapsible.open nav { display: flex; }
+  .collapsible nav a.button { text-align: center; }
+}
