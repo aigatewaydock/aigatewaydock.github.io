@@ -46,3 +46,5 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .stage { fill-opacity: .12; animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 20% { fill-opacity: .45; } 45% { fill-opacity: .12; } }
 @media (prefers-reduced-motion: reduce) { .dot { display: none; } .stage { animation: none; } html { scroll-behavior: auto; } }
+.shot { margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px -30px rgba(80,60,200,.45); }
+.shot img { display: block; width: 100%; height: auto; }
