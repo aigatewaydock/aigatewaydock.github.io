@@ -48,3 +48,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 @media (prefers-reduced-motion: reduce) { .dot { display: none; } .stage { animation: none; } html { scroll-behavior: auto; } }
 .shot { margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px -30px rgba(80,60,200,.45); }
 .shot img { display: block; width: 100%; height: auto; }
+.tabs { display: none; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.js .tabs { display: flex; }
+.tabs button { font: 600 14px system-ui, sans-serif; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.tabs button[aria-pressed="true"] { border-color: transparent; color: #fff; background: linear-gradient(120deg, var(--blue), var(--violet) 55%, var(--pink)); }
+.js .case { display: none; }
+.js .case.on { display: block; }
+.split.top { align-items: start; }
+pre.tall-code { max-height: 360px; overflow: auto; }
+a.card.link { color: inherit; text-decoration: none; display: block; }
+a.card.link:hover { border-color: var(--accent); }
