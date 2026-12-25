@@ -20,6 +20,7 @@
     { name: 'API call', lane: 0, steps: plain, to: 'api', y: 75, log: '200 orders',
       text: 'An ordinary API request goes to your service through the same checks.' }
   ];
+  var pan = $('pan'), follow = true, at = 0;
   var dot = $('dot'), pick = $('pick'), caption = $('caption');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var current = 0, run = 0, used = 0, logs = [], auto = !still, visible = true;
@@ -39,11 +40,23 @@
         var p = probe.getPointAtLength(t * length);
         dot.setAttribute('cx', p.x);
         dot.setAttribute('cy', p.y);
+        keepInView(p.x);
         if (each) each(p);
         if (t < 1) requestAnimationFrame(frame); else done();
       });
     });
   }
+  // On a narrow screen, keeps the request in view until the reader slides the diagram.
+  function keepInView(x) {
+    var room = pan.scrollWidth - pan.clientWidth;
+    if (!follow || room <= 0) return;
+    var to = Math.max(0, Math.min(room, x / 1290 * svg.clientWidth - pan.clientWidth / 2));
+    at += (to - at) * 0.12;
+    pan.scrollLeft = at;
+  }
+  ['pointerdown', 'wheel', 'keydown'].forEach(function (e) {
+    pan.addEventListener(e, function () { follow = false; }, { passive: true });
+  });
   function wait(ms, mine) {
     return new Promise(function (done) { setTimeout(function () { if (mine === run) done(); }, ms); });
   }
@@ -109,7 +122,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = s.name;
-    b.onclick = function () { auto = false; play(i); };
+    b.onclick = function () { auto = false; follow = true; at = pan.scrollLeft; play(i); };
     pick.appendChild(b);
   });
   // Play only while the diagram is on screen.
@@ -119,5 +132,5 @@
     if (now === visible) return;
     visible = now;
     if (now && auto) play(current); else if (!now) { run++; clear(); }
-  }, { threshold: 0.3 }).observe(svg);
+  }, { threshold: 0.3 }).observe(pan);
 })();
